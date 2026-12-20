@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CHASE</title>
+    <meta name="description" content="Chase, el juego de robots y laberintos, en el navegador." />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="title">
+        <h1>CHASE</h1>
+      </header>
+
+      <div class="layout">
+        <div class="game-wrap">
+          <canvas id="game" aria-label="Tablero del juego Chase"></canvas>
+
+          <!-- Menú de inicio -->
+          <div id="menu" class="overlay" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+            <h2 id="menu-title">CHASE</h2>
+            <p class="muted">Mejor puntaje: <strong id="menu-best">0</strong></p>
+            <button id="play" type="button">Jugar</button>
+            <button id="show-scores" type="button">Puntajes</button>
+            <p class="muted small">WASD / QEZC: mover · Espacio: teletransportar · P: pausa · Esc: menú</p>
+          </div>
+
+          <!-- Lista de puntajes -->
+          <div id="scores" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="scores-title">
+            <h2 id="scores-title">PUNTAJES</h2>
+            <ol id="scores-list" class="scores-list"></ol>
+            <p id="scores-empty" class="muted hidden">Todavía no hay puntajes. ¡Jugá la primera partida!</p>
+            <button id="back-menu" type="button">Volver</button>
+          </div>
+
+          <!-- Fin de partida -->
+          <div id="gameover" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+            <h2 id="gameover-title">GAME OVER</h2>
+            <p>Robots destruidos: <strong id="final-points">0</strong> · Nivel: <strong id="final-level">1</strong></p>
+
+            <form id="name-form">
+              <label for="player-name">Ingresá tu nombre (máx. 5)</label>
+              <input id="player-name" name="player" maxlength="5" required autocomplete="off" />
+              <button type="submit">Guardar</button>
+            </form>
+
+            <p id="save-status" class="muted small" aria-live="polite"></p>
+            <div class="actions">
+              <button id="restart" type="button">Volver a empezar</button>
+              <button id="to-menu" type="button">Menú principal</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="ranking">
+          <section class="plate">
+            <h3>Mejor puntaje</h3>
+            <p class="best"><span id="best-score">0</span></p>
+          </section>
+          <section class="plate">
+            <h3>Mis récords</h3>
+            <ol id="local-list"></ol>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
