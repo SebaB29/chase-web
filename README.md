@@ -1,69 +1,81 @@
-# 🏃 Chase Web
+# 🤖 Chase Web
 
-Versión web de **Chase**, un juego de estrategia por laberintos: tenés que escapar de los robots haciendo que choquen entre ellos o contra obstáculos. Portado desde la versión en Python (gamelib) a JavaScript y HTML5 Canvas. Sin dependencias ni proceso de build: son archivos estáticos que se pueden abrir directamente o desplegar en GitHub Pages.
+Versión web de **Chase**, un juego de estrategia y escape por laberintos migrado desde su edición de escritorio en Python (`gamelib`) hacia **HTML5 Canvas** y **JavaScript con módulos ES**, sin dependencias ni paso de *build*. Se ejecuta 100 % en el navegador y está pensada para desplegarse como sitio estático en **GitHub Pages** e integrarse al portal de juegos de `SebaB29`.
 
-## 🧩 Reglas
+🌐 **Demo en vivo:** https://sebab29.github.io/chase-web/  
 
-- **Jugador (verde):** te movés en 8 direcciones. Si te movés contra un obstáculo lo empujás una casilla, siempre que la casilla siguiente esté libre.
-- **Robots (plateados):** en cada turno dan un paso hacia vos, en x y en y a la vez (pueden moverse en diagonal).
-- **Obstáculos (amarillos):** un robot que pisa uno se destruye, y el obstáculo queda en su lugar. Dos robots que chocan entre sí también se destruyen, y la casilla queda como obstáculo nuevo.
-- **Perdés** si un robot llega a tu casilla.
-- **Ganás el nivel** cuando no quedan robots. El nivel siguiente tiene 5 robots más que el anterior (5, 10, 15…), y los robots destruidos se mantienen.
-- **Teletransporte (Espacio):** aparecés en una casilla al azar sin obstáculo. Podés caer sobre un robot, y en ese caso morís.
+---
+
+## ✨ Características
+
+- **Niveles progresivos:** cada nivel suma 5 robots y 5 obstáculos más que el anterior (5, 10, 15…), conservando el total de robots destruidos a lo largo de la partida.
+- **Estética de gabinete arcade (Ciber-Lab):** marco con marquesina, fondo temático difuminado de robots/obstáculos, placas laterales y *canvas* con drones metálicos de ojos rojos, obstáculos industriales de advertencia y jugador con halo cian.
+- **Movimiento en 8 direcciones y empuje:** desplazate en ortogonal o diagonal y empujá obstáculos una casilla si el espacio siguiente está libre.
+- **Colisiones tácticas:** un robot que pisa un obstáculo se destruye (el obstáculo permanece) y dos robots que chocan entre sí se destruyen dejando un nuevo obstáculo.
+- **Teletransporte de emergencia:** saltá a una casilla aleatoria sin obstáculo (con riesgo de caer sobre un robot).
+- **Ranking local persistente:** top 10 en `localStorage` (`chase.localRecords`) con nombre (máx. 5 caracteres), nivel alcanzado y mejor puntaje histórico visible en el menú y en el panel lateral.
+- **Lógica desacoplada del DOM:** las reglas del nivel (`js/game.js`) son independientes de la interfaz y verificables con pruebas unitarias.
+
+---
+
+## 🏆 Reglas y puntaje
+
+El puntaje es la cantidad de **robots destruidos** en toda la partida. Perdés si un robot alcanza tu casilla y ganás el nivel cuando no quedan robots activos. Al terminar la partida (**GAME OVER**), podés guardar tu récord con un nombre de hasta 5 caracteres o volver a empezar.
+
+---
 
 ## 🎮 Controles
 
-| Tecla         | Acción                              |
-|---------------|-------------------------------------|
-| W / A / S / D | Mover arriba / izquierda / abajo / derecha |
-| Q / E / Z / C | Mover en diagonal (arriba-izq. / arriba-der. / abajo-izq. / abajo-der.) |
-| Espacio       | Teletransportar                     |
-| P             | Pausa. Cualquier tecla reanuda      |
-| Esc           | Salir al menú (sin guardar)         |
+| Tecla / Control | Acción |
+|---|---|
+| `W` / `A` / `S` / `D` | Mover arriba / izquierda / abajo / derecha |
+| `Q` / `E` / `Z` / `C` | Mover en diagonal (arriba-izq. / arriba-der. / abajo-izq. / abajo-der.) |
+| `Espacio` | Teletransportarse a una casilla sin obstáculo |
+| `P` | Pausar (cualquier tecla reanuda sin ejecutar su acción) |
+| `Esc` | Salir al menú (sin guardar partida) |
 
-## 🏆 Puntaje
+---
 
-El puntaje es la cantidad de **robots destruidos** en toda la partida. Al perder, la partida se puede guardar con un nombre (máx. 5 caracteres) en el ranking local del navegador, que guarda los 10 mejores con el nivel alcanzado. El mejor puntaje histórico se muestra en el menú y en el panel lateral.
-
-## 📁 Estructura
+## 📁 Estructura del proyecto
 
 ```text
 chase-web/
-├── index.html          # Página principal
-├── css/style.css       # Estilos
+├── index.html          # Gabinete arcade, overlays y estructura del DOM
+├── css/
+│   └── style.css       # Estilos del gabinete, fondo difuminado y placas
 ├── js/
-│   ├── app.js          # Arranque
-│   ├── main.js         # Pantallas, ciclo de juego y entrada
-│   ├── game.js         # Reglas y estado de un nivel (sin DOM)
-│   ├── renderer.js     # Dibujo del tablero en canvas
-│   ├── scores.js       # Ranking local (localStorage)
-│   └── constants.js    # Constantes (tablero, velocidad, colores, teclas)
-└── tests/
-    ├── game.test.js    # Pruebas de las reglas
-    └── scores.test.js  # Pruebas del ranking
+│   ├── app.js          # Punto de entrada que monta la aplicación
+│   ├── main.js         # Pantallas, ciclo de juego, niveles y teclado
+│   ├── game.js         # Estado y reglas de un nivel (sin DOM)
+│   ├── renderer.js     # Renderizado del tablero, entidades, HUD y pausa
+│   ├── scores.js       # Lectura, ordenamiento y guardado en localStorage
+│   └── constants.js    # Tablero, velocidad, colores, teclas y storage
+├── tests/
+│   ├── game.test.js    # Pruebas de reglas, empuje, colisiones y pausa
+│   └── scores.test.js  # Pruebas del ranking y resiliencia ante JSON corrupto
+└── README.md           # Documentación del repositorio
 ```
 
-## 🚀 Puesta en marcha
+---
 
-Requisitos: un navegador moderno. Para las pruebas, Node.js 18 o superior.
+## 🚀 Puesta en marcha y pruebas
+
+| Requisito | Uso |
+|---|---|
+| Navegador moderno | Ejecutar el juego en local o desde GitHub Pages |
+| Node.js 18+ | Ejecutar la suite de pruebas unitarias (`node:test`) |
 
 ```bash
-npm start            # http://localhost:8000
+# Levantar servidor estático local (http://localhost:8000)
+npm start
+
+# Ejecutar pruebas unitarias
 npm test
 ```
 
-## 🌐 Despliegue en GitHub Pages
+> ℹ️ **Nota de arquitectura:** este repositorio contiene exclusivamente la versión web independiente (sin monorepo ni backend). Los puntajes son locales por navegador; si en el futuro se agrega un *ranking* global, convendrá sumarlo mediante una API/servicio externo con respaldo en `localStorage`.
 
-1. En el repositorio, ir a **Settings → Pages**.
-2. En **Build and deployment → Source**, elegir **Deploy from a branch**.
-3. Elegir la rama **main** y la carpeta **/ (root)**, y guardar.
-
-Cada push a `main` actualiza el sitio.
-
-## 🛠️ Tecnologías
-
-- HTML5 Canvas y JavaScript con módulos ES (sin frameworks)
-- `node:test` para las pruebas unitarias
+---
 
 ## 📄 Licencia
 
